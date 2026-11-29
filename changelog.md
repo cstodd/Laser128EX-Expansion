@@ -4,6 +4,16 @@ Newest first. Rule (see `CLAUDE.md`): add an entry at least every couple of hour
 session. Earlier entries were reconstructed from the git history.
 
 ## 2026-11-29 — first rev 0.2 board built and brought up
+- **CARD.TEST bug fixed: "all 1 MB" tests only covered one page.** CARDTEST computed the end of the range as
+  regions x 16 in one byte, so 16 regions wrapped to 0 and tests 1, 2 and 3 stopped after their first 256-byte
+  page (present since rev 0.1; the emulator tests only used a 64K range). So today's test 1/2 passes covered one
+  page, and the battery test's "255 errors at $010000, wrote 13 read 179" (identical every time, with or without
+  a power-off) was test 3 reading the one page test 2 had never written. The card, the battery and the Laser were
+  never at fault there. Fixed (end region compared directly); new emulator tests fill and verify all 1 MB and
+  reach $0FFFFF. Test 5 (bank hop) and the Laser's own `C50AG` test were unaffected. Rev 0.1's CARDTEST has the
+  same bug (superseded, not fixed).
+- CARD.TEST menu: **6) page map** (CARDTEST command 6: lists every 256-byte page that differs from test 2's
+  pattern, first 64 shown) and **7) show a page** (hex, `*` on bytes that differ). Speed/quit are now 8/9.
 - **Laser 128EX language-card fault found** (not the card): a ProDOS call with no disk I/O (`PREFIX` loop) corrupts
   memory at 3.6 MHz, card out, stock-path ROM (the 6.0X boot menu changes only the reset path; compared byte for
   byte). A monitor test with no ProDOS showed errors only in the two-bank `$D000-$DFFF` area (all bits, every

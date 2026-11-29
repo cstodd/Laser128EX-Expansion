@@ -220,6 +220,25 @@ def main():
     H.check(snap(M.card) == ram0 and not M.card.rtc_mode, 'RAM disk + address unchanged')
     P[0x300] = 1; P[0x309] = 1; P[0x30A] = 0; M.call(0x6000, limit=60_000_000)
     H.check(P[0x301] == 0 and snap(M.card) == ram0, 'quick RAM test (64K): pass, non-destructive')
+    M = Machine2(seed=18); M.card.enabled = True
+    M.load(B + '/CARDTEST', 0x6000); P = M.mem.main
+    pat = bytes((a & 0xFF) + 7 * (a >> 8 & 0xFF) + 13 * (a >> 16) & 0xFF for a in range(1 << 20))
+    M.card.ram[:] = pat
+    for a in range(0x010000, 0x010100): M.card.ram[a] ^= 0x5A            # one bad page, as seen on hardware
+    M.card.ram[0x0A3417] ^= 0x01                                          # and one bad byte elsewhere
+    P[0x300] = 6; P[0x309] = 0; P[0x30A] = 1; M.call(0x6000, limit=400_000_000)   # all of $01-$0F
+    H.check(P[0x301] == 1 and P[0x30B] == 2 and list(P[0x340:0x344]) == [0x00, 0x01, 0x34, 0x0A]
+            and P[0x307] | P[0x308] << 8 == 257, 'page map: lists the bad pages $0100 and $0A34, 257 errors')
+    H.check(bytes(M.card.ram) == bytes(pat[i] ^ (0x5A if 0x10000 <= i < 0x10100 else 1 if i == 0x0A3417 else 0)
+                                       for i in range(1 << 20)), 'page map: non-destructive')
+    M = Machine2(seed=19); M.card.enabled = True
+    M.load(B + '/CARDTEST', 0x6000); P = M.mem.main
+    P[0x300] = 2; P[0x309] = 0; P[0x30A] = 0; M.call(0x6000, limit=400_000_000)          # full fill, all 1 MB
+    H.check(P[0x301] == 0 and bytes(M.card.ram) == pat, 'full address test writes the pattern to all 1 MB')
+    P[0x300] = 3; P[0x30A] = 1; M.call(0x6000, limit=400_000_000)
+    H.check(P[0x301] == 0, 'battery check (regions 1-15) passes on an intact pattern')
+    M.card.ram[0x0FFFFF] ^= 0x80; M.call(0x6000, limit=400_000_000)
+    H.check(P[0x301] == 1 and list(P[0x302:0x305]) == [0xFF, 0xFF, 0x0F], 'battery check reaches the last byte ($0FFFFF)')
     M = Machine2(has_rtc=False, seed=17); M.card.enabled = True
     M.load(B + '/CARDTEST', 0x6000); M.mem.main[0x300] = 4; M.call(0x6000, limit=5_000_000)
     H.check(M.mem.main[0x301] == 0xFF, 'no RTC: clock read reports $FF')

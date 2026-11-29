@@ -13,8 +13,9 @@
       the 45 ns fallback is doubtful.
 
 ## On the first board (`docs/bring-up.md`)
-- [x] **Passed on the first board (2026-11-29)** with AS6C4008-55 at room temperature: tests 1, 2 and 5 at 1 and
-      3.6 MHz all pass; 55 ns SRAM is enough. Worth repeating test 5 at 3.6 MHz with the Laser warm.
+- [x] **Passed on the first board (2026-11-29)** with AS6C4008-55 at room temperature: test 5 (bank hop, the deciding one) at
+      1 and 3.6 MHz passes; 55 ns SRAM is enough. (Tests 1 and 2 also "passed", but a CARD.TEST bug limited them
+      to one page that day; re-run them with the fixed version.) Worth repeating test 5 at 3.6 MHz with the Laser warm.
       Original item: CARD.TEST test 5 (bank hop) at 3.6 MHz: decides 55 ns vs 45 ns SRAM (the CPU's read-sample point can't be
       scoped; ~2 ns worst-case paper margin with 55 ns parts).
 - [ ] RTC_SCLK (CPLD pin 36) stays high through writes at 3.6 MHz.

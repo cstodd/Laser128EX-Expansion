@@ -11,11 +11,15 @@
 110 PRINT "3) Battery check (after test 2)"
 120 PRINT "4) Clock test"
 125 PRINT "5) Bank hop test (keeps RAM disk)"
-130 PRINT "6) Change speed"
-135 PRINT "7) Quit"
-140 INPUT "Choose (1-7): ";C : IF C < 1 OR C > 7 THEN 140
-150 IF C = 7 THEN POKE 34,0 : POKE 49268,0 : HOME : END
-160 IF C = 6 THEN 40
+130 PRINT "6) Page map (pages not like test 2)"
+132 PRINT "7) Show a page"
+134 PRINT "8) Change speed"
+135 PRINT "9) Quit"
+140 INPUT "Choose (1-9): ";C : IF C < 1 OR C > 9 THEN 140
+150 IF C = 9 THEN POKE 34,0 : POKE 49268,0 : HOME : END
+160 IF C = 8 THEN 40
+165 IF C = 6 THEN 1000
+167 IF C = 7 THEN 1100
 170 IF C = 4 THEN 400
 180 IF C = 2 THEN INPUT "Erase all RAM disk data (Y/N)? ";A$ : IF A$ <> "Y" AND A$ <> "y" THEN 90
 185 IF C = 3 THEN GOSUB 800 : IF A$ <> "Y" AND A$ <> "y" THEN 900
@@ -60,3 +64,26 @@
 830 PRINT "and run test 3 to see if it survived." : RETURN
 840 PRINT "Checking 960K (first 64K skipped: the" : PRINT "boot reformats the RAM disk there)." : RETURN
 900 POKE 49268,0 : PRINT : PRINT "Press any key for the menu."; : GET K$ : GOTO 90
+1000 PRINT "Compares with test 2's pattern." : INPUT "Skip the first 64K (Y/N)? ";A$ : F = (A$ = "Y" OR A$ = "y")
+1010 POKE 768,6 : POKE 777,0 : POKE 778,F : POKE 49268,SP : PRINT "Checking "; : CALL 24576 : POKE 49268,0 : PRINT
+1020 IF PEEK(769) = 255 THEN PRINT "Card not responding." : GOTO 900
+1030 E = PEEK(775) + 256 * PEEK(776) : NP = PEEK(779) : PRINT "Bytes that differ: ";E; : IF E = 65535 THEN PRINT " or more";
+1040 PRINT : PRINT "Pages that differ: ";NP; : IF NP = 255 THEN PRINT " or more";
+1050 PRINT : IF NP = 0 THEN 900
+1060 N = NP : IF N > 64 THEN N = 64
+1070 FOR K = 0 TO N - 1 : PRINT "$"; : V = PEEK(833 + 2 * K) : GOSUB 1200 : V = PEEK(832 + 2 * K) : GOSUB 1200 : PRINT "00 "; : IF K - INT(K / 5) * 5 = 4 THEN PRINT
+1075 NEXT K
+1080 IF NP > 64 THEN PRINT : PRINT "(first 64 shown)"
+1090 PRINT : GOTO 900
+1100 PRINT "Page in hex, e.g. 0100 = $010000" : INPUT "(Return = menu): ";A$ : P = 0 : IF A$ = "" THEN 90
+1110 FOR K = 1 TO LEN(A$) : D = ASC(MID$(A$,K,1)) : D = D - 48 - 7 * (D > 64) - 32 * (D > 96) : IF D < 0 OR D > 15 THEN 1100
+1115 P = P * 16 + D : NEXT K : IF P > 4095 THEN 1100
+1120 H = INT(P / 256) : M = P - H * 256 : X = PEEK(50432) : NB = 0 : B = 0
+1130 HOME : PRINT "$"; : V = H : GOSUB 1200 : V = M : GOSUB 1200 : PRINT "00 +";B;"  (* = not test 2's)"
+1140 FOR R = 0 TO 15 : I = B + R * 8 : V = I : GOSUB 1200 : PRINT ": ";
+1150 FOR J = 0 TO 7 : A = I + J : POKE 49360,A : POKE 49361,M : POKE 49362,H : V = PEEK(49363) : GOSUB 1200
+1160 W = A + 7 * M + 13 * H : W = W - 256 * INT(W / 256) : Q$ = " " : IF V <> W THEN Q$ = "*" : NB = NB + 1
+1170 PRINT Q$; : NEXT J : PRINT : NEXT R
+1180 IF B = 0 THEN B = 128 : PRINT "Press a key for the rest."; : GET K$ : GOTO 1130
+1190 PRINT "Bytes not like test 2: ";NB : GOTO 900
+1200 H$ = "0123456789ABCDEF" : PRINT MID$(H$,INT(V / 16) + 1,1);MID$(H$,V - INT(V / 16) * 16 + 1,1); : RETURN

@@ -12,6 +12,8 @@
 ;   $030A FIRST   first 64K region to test (commands 1-3; normally 0). The retention check uses 1:
 ;                 after test 2 the RAM disk's directory is gone, so the Laser firmware reformats the
 ;                 start of the RAM disk at the next boot, overwriting the pattern there.
+;                 6 = page map (non-destructive): like 3, and also lists the 256-byte pages that differ
+;   $030B NBAD    pages that differ (CMD 6; stops at 255); $0340-$03BF the first 64 of them as (mid, high) pairs
 ;   $0310 CLOCK   DS3234 registers 00h-12h ($0321/$0322 = temperature MSB/LSB)
 ; Address pattern: byte at H:M:L = L + 7*M + 13*H (detects stuck/shorted address lines).
         .setcpu "65C02"
@@ -24,6 +26,8 @@ ERRGOT  = $0306
 ERRCNT  = $0307
 NREG    = $0309
 FIRST   = $030A
+NBAD    = $030B
+BADLST  = $0340                         ; 64 x (mid, high)
 CLOCK   = $0310
 NCLK    = $13                           ; registers 00h-12h (time, alarms, control, aging, temperature)
 ZTMP    = $3A
@@ -35,6 +39,7 @@ start:  bit     XEN                     ; enable the expansion RAM
         sta     RESULT
         sta     ERRCNT
         sta     ERRCNT+1
+        sta     NBAD
         lda     XAH                     ; keep the slinky address for whoever had it
         pha
         lda     XAM
@@ -57,11 +62,8 @@ start:  bit     XEN                     ; enable the expansion RAM
         and     #$0F
         bne     :+
         lda     #16
-:       asl     a                       ; 64K regions -> end value of bh:bm (bh = regions)
-        asl     a
-        asl     a
-        asl     a
-        sta     endh
+:       sta     endh                    ; end region (exclusive), 1-16. (Was regions x 16 in one byte,
+                                        ; which made "all 16" wrap to 0 and stop after one page.)
         lda     #0
         sta     bm
         lda     FIRST                   ; start region (0 unless the caller skips some)
@@ -72,8 +74,33 @@ blk:    lda     CMD
         beq     doquick
         cmp     #2
         beq     dofill
+        cmp     #6
+        beq     domap
         jsr     check_k                 ; 3 = verify
         jmp     next
+domap:  lda     ERRCNT                  ; 6 = verify, and note the page if it added errors
+        sta     ysave
+        lda     ERRCNT+1
+        pha
+        jsr     check_k
+        pla
+        cmp     ERRCNT+1
+        bne     :+
+        lda     ysave
+        cmp     ERRCNT
+        beq     next
+:       lda     NBAD
+        cmp     #64
+        bcs     :+
+        asl     a
+        tax
+        lda     bm
+        sta     BADLST,x
+        lda     bh
+        sta     BADLST+1,x
+:       inc     NBAD
+        bne     next
+        dec     NBAD
 dofill: jsr     write_k
         jmp     next
 doquick:
@@ -107,12 +134,9 @@ next:   inc     bm
         jsr     COUT
         inc     bh
 :       lda     bh
-        asl     a
-        asl     a
-        asl     a
-        asl     a
         cmp     endh
-        bcc     blk
+        bcs     fin
+        jmp     blk
 fin:    lda     ERRCNT
         ora     ERRCNT+1
         beq     out
