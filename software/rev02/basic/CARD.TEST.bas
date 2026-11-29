@@ -1,4 +1,3 @@
-5 HIMEM: 24576 : REM KEEP STRINGS BELOW THE CODE AT $6000
 10 TEXT : D$ = CHR$(4) : PRINT D$;"PR#3" : PRINT CHR$(17); : POKE 49167,0 : HOME : DEF FN B(X) = INT(X / 16) * 10 + X - INT(X / 16) * 16
 20 PRINT CHR$(15);"   Laser 128 RAM Expansion Clock Test   ";CHR$(14); : POKE 34,1 : HOME : PRINT
 30 POKE 49268,0 : PRINT D$;"BLOAD CARDTEST"
@@ -7,7 +6,7 @@
 60 SP = 0 : S$ = "1" : IF S = 2 THEN SP = 128 : S$ = "2.3"
 70 IF S = 3 THEN SP = 192 : S$ = "3.6"
 80 REM THE SPEED IS SET ONLY WHILE A TEST RUNS: DISK I/O AT 3.6 MHZ IS UNRELIABLE
-90 HOME : PRINT "Test speed: ";S$;" MHz" : PRINT : PRINT "1) Quick RAM test (keeps RAM disk)"
+90 X = FRE(0) : HOME : PRINT "Test speed: ";S$;" MHz" : PRINT : PRINT "1) Quick RAM test (keeps RAM disk)"
 100 PRINT "2) Full address test (erases RAM disk)"
 110 PRINT "3) Battery check (after test 2)"
 120 PRINT "4) Clock test"

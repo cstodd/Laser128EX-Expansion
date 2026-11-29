@@ -4,6 +4,13 @@ Newest first. Rule (see `CLAUDE.md`): add an entry at least every couple of hour
 session. Earlier entries were reconstructed from the git history.
 
 ## 2026-11-29 — first rev 0.2 board built and brought up
+- **Laser 128EX language-card fault found** (not the card): a ProDOS call with no disk I/O (`PREFIX` loop) corrupts
+  memory at 3.6 MHz, card out, stock-path ROM (the 6.0X boot menu changes only the reset path; compared byte for
+  byte). A monitor test with no ProDOS showed errors only in the two-bank `$D000-$DFFF` area (all bits, every
+  speed, first error repeatable), never in `$E000-$FFFF`; still being characterised with a bootable LCTEST disk
+  (bank-flip and full fill/check tests that save and restore the language card).
+- HIMEM change reverted: a test program with `HIMEM: 7424` got BASIC.SYSTEM's NO BUFFERS AVAILABLE on its first
+  BLOAD, so CARD.TEST/SET.CLOCK no longer lower HIMEM; CARD.TEST runs `X = FRE(0)` at its menu instead.
 - Assembled by the owner. CPLD programmed on the bench from J3 (only U1 fitted) with ATDH1150USB + ATMISP
   (JTAG-A; Read UES as link test, then Program/Verify of `cpld/rev02/fit/laser128_ramcard.jed`: OK).
   Supply leads were briefly reversed at a 100 mA limit before programming; no harm found (CPLD programs, DS3234

@@ -24,7 +24,8 @@ bring-up: set the clock, battery retention, CLOCK.SYSTEM dating files (`docs/bri
      ~3 cycles (with a plain ProDOS boot disk too), card in at 1 MHz 50+ OK, **card removed at 3.6 MHz also
      fails**. Cause: disk access at 3.6 MHz with FloppyEmu on this Laser (real floppy not yet compared). Do disk
      work at 1 MHz. Fixed in software: CARD.TEST/SET.CLOCK do their disk I/O at 1 MHz and run tests at the chosen
-     speed only; `HIMEM: 24576` added to both. New bootable `dist/LASERCLOCK2-BOOT.po` (ProDOS 2.4.2).
+     speed only; CARD.TEST runs `X = FRE(0)` at its menu (HIMEM is left alone:
+     lowering it made BASIC.SYSTEM refuse BLOAD with NO BUFFERS AVAILABLE in a test program). New bootable `dist/LASERCLOCK2-BOOT.po` (ProDOS 2.4.2).
    - RTC_SCLK (CPLD pin 36) stays high through writes at 3.6 MHz.
    - SRAM standby current on battery (estimate 11–15 µA).
    - Optional ERA8 scope check (only if test 2 fails).

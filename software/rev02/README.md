@@ -41,7 +41,8 @@ No `CLOCK.MAIN` or `STARTUP` any more: the whole driver lives in ProDOS's slot.
 boot blocks, PRODOS, CLOCK.SYSTEM (the first `.SYSTEM` file, so it runs at boot and chains to BASIC.SYSTEM),
 BASIC.SYSTEM and the utilities. The ProDOS files come only from the image you give; none are kept in the source.
 
-CARD.TEST and SET.CLOCK set `HIMEM: 24576` (strings stay below the machine code at `$6000`) and do their disk
+CARD.TEST runs `X = FRE(0)` at its menu so Applesoft compacts its strings back to the top of memory, away from
+the machine code at `$6000` (lowering HIMEM instead made BASIC.SYSTEM refuse BLOAD). Both do their disk
 I/O at 1 MHz; CARD.TEST sets the chosen speed only while a test runs (disk access at 3.6 MHz was unreliable on
 the first board, card in or out).
 
