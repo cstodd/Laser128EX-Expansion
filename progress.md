@@ -22,8 +22,10 @@ bring-up: set the clock, battery retention, CLOCK.SYSTEM dating files (`docs/bri
    - **Resolved: not the card.** Intermittent syntax errors on good lines (BASIC.SYSTEM "SYNTAX ERROR" on BLOAD,
      Applesoft "?SYNTAX ERROR IN 900/10"; also the first SET.CLOCK line-20 failure) were traced with a BLOAD stress loop: card in at 3.6 MHz fails within
      ~3 cycles (with a plain ProDOS boot disk too), card in at 1 MHz 50+ OK, **card removed at 3.6 MHz also
-     fails**. Cause: disk access at 3.6 MHz with FloppyEmu on this Laser (real floppy not yet compared). Do disk
-     work at 1 MHz. Fixed in software: CARD.TEST/SET.CLOCK do their disk I/O at 1 MHz and run tests at the chosen
+     fails**. Cause, narrowed down later the same day: **this 128EX** misbehaves under ProDOS/BASIC.SYSTEM at
+     3.6 MHz even with no disk I/O (a `PREFIX` loop), card out; the language card tests clean; the owner's
+     128EX/2 runs the same loop fine. Likely marginal RAM/timing in this unit (main-memory test at speed is
+     next; a second 128EX is in storage). Do ProDOS work at 1 MHz on it. Fixed in software: CARD.TEST/SET.CLOCK do their disk I/O at 1 MHz and run tests at the chosen
      speed only; CARD.TEST runs `X = FRE(0)` at its menu (HIMEM is left alone:
      lowering it made BASIC.SYSTEM refuse BLOAD with NO BUFFERS AVAILABLE in a test program). New bootable `dist/LASERCLOCK2-BOOT.po` (ProDOS 2.4.2).
    - RTC_SCLK (CPLD pin 36) stays high through writes at 3.6 MHz.

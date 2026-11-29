@@ -7,8 +7,14 @@ session. Earlier entries were reconstructed from the git history.
 - **Laser 128EX language-card fault found** (not the card): a ProDOS call with no disk I/O (`PREFIX` loop) corrupts
   memory at 3.6 MHz, card out, stock-path ROM (the 6.0X boot menu changes only the reset path; compared byte for
   byte). A monitor test with no ProDOS showed errors only in the two-bank `$D000-$DFFF` area (all bits, every
-  speed, first error repeatable), never in `$E000-$FFFF`; still being characterised with a bootable LCTEST disk
-  (bank-flip and full fill/check tests that save and restore the language card).
+  speed, first error repeatable), never in `$E000-$FFFF`. But a bootable LCTEST disk (bank-flip and full
+  fill/check, saving and restoring the language card under ProDOS) is **clean at 1, 2.3 and 3.6 MHz**, so the
+  language card is fine and the monitor result was an artefact of that boot path.
+- Further: interrupts off makes no difference; the command buffer reaches BASIC.SYSTEM intact (`PREFIX`+CR) yet
+  is rejected; nothing is written to text page 2; the damage doesn't persist (1 MHz works again without a
+  reboot). **The owner's 128EX/2 runs the same loop at 3.6 MHz without errors**, so this is a fault in this one
+  128EX (S/N 1002869), not the card, the ROM or ProDOS. Candidates: RAM or timing marginal at 3.6 MHz; a
+  main-memory test at speed is the next step (a second 128EX in storage could also be compared).
 - HIMEM change reverted: a test program with `HIMEM: 7424` got BASIC.SYSTEM's NO BUFFERS AVAILABLE on its first
   BLOAD, so CARD.TEST/SET.CLOCK no longer lower HIMEM; CARD.TEST runs `X = FRE(0)` at its menu instead.
 - Assembled by the owner. CPLD programmed on the bench from J3 (only U1 fitted) with ATDH1150USB + ATMISP
