@@ -24,8 +24,9 @@ bring-up: set the clock, battery retention, CLOCK.SYSTEM dating files (`docs/bri
      ~3 cycles (with a plain ProDOS boot disk too), card in at 1 MHz 50+ OK, **card removed at 3.6 MHz also
      fails**. Cause, narrowed down later the same day: **this 128EX** misbehaves under ProDOS/BASIC.SYSTEM at
      3.6 MHz even with no disk I/O (a `PREFIX` loop), card out; the language card tests clean; the owner's
-     128EX/2 runs the same loop fine. Likely marginal RAM/timing in this unit (main-memory test at speed is
-     next; a second 128EX is in storage). Do ProDOS work at 1 MHz on it. Fixed in software: CARD.TEST/SET.CLOCK do their disk I/O at 1 MHz and run tests at the chosen
+     128EX/2 runs the same loop fine. Not a single RAM chip: swapping the socketed Sharp LH2464-12s main <-> aux
+     changes nothing. Next ideas (parked): a set of -10 4464s; scope the 5 V rail and the RAM strobes at
+     3.6 MHz; compare the second 128EX from storage. Do ProDOS work at 1 MHz on this unit. Fixed in software: CARD.TEST/SET.CLOCK do their disk I/O at 1 MHz and run tests at the chosen
      speed only; CARD.TEST runs `X = FRE(0)` at its menu (HIMEM is left alone:
      lowering it made BASIC.SYSTEM refuse BLOAD with NO BUFFERS AVAILABLE in a test program). New bootable `dist/LASERCLOCK2-BOOT.po` (ProDOS 2.4.2).
    - RTC_SCLK (CPLD pin 36) stays high through writes at 3.6 MHz.
