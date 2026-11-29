@@ -56,6 +56,24 @@ Notes on method: an Applesoft `ONERR` handler that errors itself repeatedly over
 the monitor (`BRK`); that is a side effect of the test, not the fault. Reading `$B8/$B9` after an error shows the
 pointer into the typed command, not into the program.
 
+## The expansion RAM at 3.6 MHz (same day, RAM card fitted, fixed CARD.TEST)
+| Test | Result |
+|---|---|
+| CARD.TEST 1 (quick, all 1 MB) at 1 and **2.3 MHz** | pass |
+| same at 3.6 MHz | fail, 65,535+ errors, first at `$000183` (wrote 138, read 0) |
+| test 2 (full fill + verify) at 3.6 MHz | fail, first at `$0000EA` (wrote 234, read 208) |
+| page map of that fill, **read at 1 MHz** | 63,768 bad bytes in 255+ scattered pages |
+| page `$005300` at 1 MHz | `$00-$24` correct, then **every byte from `$25` to the end of the page wrong**, random-looking (never written) |
+
+- The Laser runs card cycles with the same timing at 2.3 and 3.6 MHz (Tech Ref App. A; scoped), so 2.3 MHz passing
+  means the card and its 55 ns SRAMs are fine at full card speed.
+- Test 2 sets the card address once per page and then writes 256 bytes, the **Laser** auto-incrementing the address.
+  A page that is right up to some offset and unwritten from there to its end means the Laser's expansion-RAM
+  **address counter jumped mid-page** at 3.6 MHz and stayed off until the next page reset it. The card latches a
+  fresh address from the Laser on every access, so a glitch on the card side would spoil single bytes, not the
+  rest of a page. So writes (and reads) to the expansion RAM also go wrong at 3.6 MHz on this unit, through the
+  Laser's own address logic: possibly the same stray CPU/bus activity that upsets ProDOS.
+
 ## Ruled out
 The RAM card; the boot-menu ROM; FloppyEmu, the CFFA and disk I/O in general; the ProDOS version (2.0.3 and
 2.4.2); interrupts; the language-card RAM and its bank switching; writes to text page 2; any single DRAM chip;
