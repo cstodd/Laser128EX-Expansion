@@ -16,8 +16,7 @@ It usually fails within 2 to 4 commands. At 1 MHz it never fails, and after a fa
 program runs fine at 1 MHz **without a reboot** (nothing stays damaged that matters).
 
 ## Machine
-- Laser 128EX (the owner's main one; the ROM-hacks notes record S/N 1002869 for "the 128EX", confirm it's the
-  same unit), ROM 6.0X (boot menu, `cstodd/Laser128-ROMHacks`).
+- Laser 128EX **S/N 1002869** (the owner's main one), ROM 6.0X (boot menu, `cstodd/Laser128-ROMHacks`).
 - Main RAM: four **Sharp LH2464-12** (64K x 4, 120 ns, 18-pin), **socketed**. From the Tech Ref (Laser 128 Series
   Technical Reference Manual, 128EX schematic sheet 2, p. D-100): U8 = D0-D3 and U9 = D4-D7 on RCAS (main 64K),
   U7 = D0-D3 and U10 = D4-D7 on ACAS (aux 64K). Main/aux is read from the CAS names on a fuzzy scan.
@@ -80,5 +79,5 @@ RAM timing at 3.6 MHz is much tighter than at 1 MHz.
 - CARD.TEST and SET.CLOCK BLOAD at 1 MHz; CARD.TEST sets the chosen speed only while a test runs.
 - `HIMEM:` must not be lowered in these programs: a test program with `HIMEM: 7424` got BASIC.SYSTEM's
   `NO BUFFERS AVAILABLE` on its first BLOAD. CARD.TEST runs `X = FRE(0)` at its menu instead.
-- The LCTEST disk (tests 13) was built in a session scratch area, not committed. Its source and how it was built
-  are described in the 2026-11-29 conversation; ask for it to be added to a repo if it's wanted again.
+- The LCTEST disk (test 13) lives in `cstodd/Laser128-ROMHacks`, `software/lctest/` (source, model-checked
+  build, `dist/LCTEST.po`), next to a copy of this write-up (`docs/laser128ex-3.6mhz-fault.md`).
