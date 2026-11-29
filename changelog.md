@@ -19,7 +19,8 @@ session. Earlier entries were reconstructed from the git history.
   + U10 (D4-7) on ACAS (aux). This unit: **Sharp LH2464-12, socketed**. Reseated, then swapped main <-> aux
   (U8<->U7, U9<->U10; a bent leg on U9 first stopped it booting): **still fails the same way**, so not one bad
   chip. Remaining suspects: all four -12s marginal at 3.6 MHz (try -10 4464/41464s), the 3.6 MHz strobe timing
-  in this unit, or power/decoupling. Parked; chips going back to their original places.
+  in this unit, or power/decoupling. Parked; chips going back to their original places. Whole investigation
+  summarised in `docs/laser128ex-3.6mhz-fault.md`.
 - HIMEM change reverted: a test program with `HIMEM: 7424` got BASIC.SYSTEM's NO BUFFERS AVAILABLE on its first
   BLOAD, so CARD.TEST/SET.CLOCK no longer lower HIMEM; CARD.TEST runs `X = FRE(0)` at its menu instead.
 - Assembled by the owner. CPLD programmed on the bench from J3 (only U1 fitted) with ATDH1150USB + ATMISP
