@@ -23,7 +23,7 @@
 170 IF C = 4 THEN 400
 180 IF C = 2 THEN INPUT "Erase all RAM disk data (Y/N)? ";A$ : IF A$ <> "Y" AND A$ <> "y" THEN 90
 185 IF C = 3 THEN GOSUB 800 : IF A$ <> "Y" AND A$ <> "y" THEN 900
-190 POKE 768,C : POKE 777,0 : POKE 778,(C = 3) : PRINT "Testing ";
+190 POKE 768,C : POKE 777,0 : POKE 778,(C = 3) : PRINT "Testing: ";
 200 POKE 49268,SP : CALL 24576
 210 IF C = 2 AND PEEK(769) = 0 THEN POKE 768,3 : CALL 24576
 220 PRINT : R = PEEK(769)
@@ -65,7 +65,7 @@
 840 PRINT "Checking 960K (first 64K skipped: the" : PRINT "boot reformats the RAM disk there)." : RETURN
 900 POKE 49268,0 : PRINT : PRINT "Press any key for the menu."; : GET K$ : GOTO 90
 1000 PRINT "Compares with test 2's pattern." : INPUT "Skip the first 64K (Y/N)? ";A$ : F = (A$ = "Y" OR A$ = "y")
-1010 POKE 768,6 : POKE 777,0 : POKE 778,F : POKE 49268,SP : PRINT "Checking "; : CALL 24576 : POKE 49268,0 : PRINT
+1010 POKE 768,6 : POKE 777,0 : POKE 778,F : POKE 49268,SP : PRINT "Checking: "; : CALL 24576 : POKE 49268,0 : PRINT
 1020 IF PEEK(769) = 255 THEN PRINT "Card not responding." : GOTO 900
 1030 E = PEEK(775) + 256 * PEEK(776) : NP = PEEK(779) : PRINT "Bytes that differ: ";E; : IF E = 65535 THEN PRINT " or more";
 1040 PRINT : PRINT "Pages that differ: ";NP; : IF NP = 255 THEN PRINT " or more";

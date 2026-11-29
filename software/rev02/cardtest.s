@@ -130,9 +130,8 @@ doquick:
         bne     :-
 next:   inc     bm
         bne     :+
-        lda     #'.' | $80              ; progress: one dot per 64K
-        jsr     COUT
         inc     bh
+        jsr     showk                   ; progress: "  64K" ... "1024K", updated in place
 :       lda     bh
         cmp     endh
         bcs     fin
@@ -411,6 +410,28 @@ rtcregs:                                ; DS3234 registers 00h-12h -> CLOCK (rev
 
         .include "rtcspi.inc"
 
+; print bh x 64 as "nnnnK" (5 characters), then back the cursor up over it
+showk:  lda     bh
+        asl     a
+        asl     a
+        tax
+        ldy     #4
+:       lda     ktab-4,x
+        ora     #$80
+        jsr     COUT
+        inx
+        dey
+        bne     :-
+        lda     #'K' | $80
+        jsr     COUT
+        ldy     #5
+:       lda     #$88                    ; backspace
+        jsr     COUT
+        dey
+        bne     :-
+        rts
+ktab:   .byte   "  64", " 128", " 192", " 256", " 320", " 384", " 448", " 512"
+        .byte   " 576", " 640", " 704", " 768", " 832", " 896", " 960", "1024"
 pats:   .byte   $00, $FF, $55, $AA
 htab:   .byte   $00, $FF, $5A, $A5
 horder: .byte   0, 1, 2, 3, 0, 2, 1, 3   ; covers A18-only, chip-only and both changing

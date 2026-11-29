@@ -235,6 +235,9 @@ def main():
     M.load(B + '/CARDTEST', 0x6000); P = M.mem.main
     P[0x300] = 2; P[0x309] = 0; P[0x30A] = 0; M.call(0x6000, limit=400_000_000)          # full fill, all 1 MB
     H.check(P[0x301] == 0 and bytes(M.card.ram) == pat, 'full address test writes the pattern to all 1 MB')
+    shown = ''.join(M.pd.out.split('\x08' * 5))
+    H.check(M.pd.out.count('\x08') == 80 and shown == ''.join('%4dK' % (64 * k) for k in range(1, 17)),
+            'progress shows 64K ... 1024K, each backed over')
     P[0x300] = 3; P[0x30A] = 1; M.call(0x6000, limit=400_000_000)
     H.check(P[0x301] == 0, 'battery check (regions 1-15) passes on an intact pattern')
     M.card.ram[0x0FFFFF] ^= 0x80; M.call(0x6000, limit=400_000_000)

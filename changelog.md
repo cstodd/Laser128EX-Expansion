@@ -14,6 +14,11 @@ session. Earlier entries were reconstructed from the git history.
   same bug (superseded, not fixed).
 - CARD.TEST menu: **6) page map** (CARDTEST command 6: lists every 256-byte page that differs from test 2's
   pattern, first 64 shown) and **7) show a page** (hex, `*` on bytes that differ). Speed/quit are now 8/9.
+- CARD.TEST progress now counts up in place ("  64K" ... "1024K") instead of printing dots (owner's request).
+- **Card speed vs the 128EX's 3.6 MHz fault:** with the fixed test 1, 1 MHz and **2.3 MHz pass** and 3.6 MHz fails
+  (first at $000183, wrote 138 read 0); test 2 at 3.6 MHz fails too ($0000EA, wrote 234 read 208). Card cycles
+  run with identical timing at 2.3 and 3.6 MHz (Tech Ref App. A, and scoped), so the card and its 55 ns SRAMs are
+  fine at full card speed; the 3.6 MHz failures belong to this 128EX's own fault (`docs/laser128ex-3.6mhz-fault.md`).
 - **Laser 128EX language-card fault found** (not the card): a ProDOS call with no disk I/O (`PREFIX` loop) corrupts
   memory at 3.6 MHz, card out, stock-path ROM (the 6.0X boot menu changes only the reset path; compared byte for
   byte). A monitor test with no ProDOS showed errors only in the two-bank `$D000-$DFFF` area (all bits, every
