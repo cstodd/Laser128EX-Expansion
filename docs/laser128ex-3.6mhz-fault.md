@@ -80,7 +80,10 @@ The RAM card; the boot-menu ROM; FloppyEmu, the CFFA and disk I/O in general; th
 the 128EX design (the EX/2 is fine).
 
 ## Still open (in order of cost)
-0. **Delay line U16 (top suspect after the expansion-RAM results).** Tech Ref sheet 2 (D-100): pin 1 DELIN, taps
+0. **Delay line U16 (top suspect after the expansion-RAM results).** On this board: **PCA EP8703** ("4 MHZ"),
+   **soldered**, a 5-tap *active* (TTL) delay line, taps 30/60/90/120/150 ns, tolerance ±5% or ±2 ns (PCA 1986
+   catalogue, EP87XX datasheet). Active lines age less than passive ones, so slow RAM stays equally likely.
+   Expect 60 ± 3, 90 ± 4.5, 120 ± 6 ns. -10 DRAMs ordered (2026-11-29). Tech Ref sheet 2 (D-100): pin 1 DELIN, taps
    D60 pin 4, D90 pin 10, D120 pin 6; +5 V pin 14, GND pin 7. The MMU times its strobes from these taps only in
    accelerated cycles (the scoped /RWR lag), so a drifted tap would hurt only at speed, main RAM and expansion RAM
    alike. Scope the taps against DELIN at 3.6 MHz and compare with the EX/2; swap if both are socketed. Also run

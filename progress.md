@@ -16,7 +16,7 @@ bring-up: set the clock, battery retention, CLOCK.SYSTEM dating files (`docs/bri
 
 ## Next
 0. Done 2026-11-29 with the fixed CARD.TEST: tests 1/2 pass at 1 and 2.3 MHz (3.6 MHz fails: the 128EX's own
-   fault, card fine), battery retention passes after 30 s off (only the RAM-disk format areas differ).
+   fault, card fine), battery retention passes after 30 s off (updated test 3: clean).
    **Still to do: retention after an hour or more off**, then CLOCK.SYSTEM dating files.
 1. Finish bring-up (`docs/bring-up.md` §5): SET.CLOCK, test 4 (seconds advance, OSF clear), CR2032 + test 3
    after an hour off, clock kept time, CLOCK.SYSTEM dates new files.
