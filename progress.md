@@ -1,23 +1,30 @@
 # Progress
 
-Last updated: 2026-11-25
+Last updated: 2026-11-29
 
 ## Where we are
-**Rev 0.2 boards and parts are ordered** (JLCPCB: 5 boards, 2 layers, 1.6 mm, 1 oz, leaded HASL, tented vias,
-order mark removed). Next step is assembly and bring-up by the owner, following `docs/bring-up.md`.
+**First rev 0.2 board built and working (2026-11-29).** CPLD programmed, all CARD.TEST RAM tests (1, 2, 5) pass
+at 1 and 3.6 MHz with the 55 ns SRAMs, and the DS3234 answers (temperature read; time not yet set). Remaining
+bring-up: set the clock, battery retention, CLOCK.SYSTEM dating files (`docs/bring-up.md` §5).
 
 | Part | Status |
 |---|---|
 | Board (`hardware/rev02`) | Done: routed, DRC 0/0, parity clean, fab outputs in `fab/`. Clearances and J1 position verified physically. Ordered |
 | CPLD (`cpld/rev02`) | Done: fitted (40/64 MC), passes RTL / fitted / fuse-level simulation against **measured** 128EX timing |
 | Software (`software/rev02`) | Done and emulator-tested: 122-byte ProDOS driver, CLOCK.SYSTEM, SET.CLOCK, CARD.TEST (with date/time/temperature) |
-| Real hardware | Not yet built |
+| Real hardware | First board built: RAM passes at 1 and 3.6 MHz, RTC answers; clock setting and battery tests in progress |
 
 ## Next
-1. Owner assembles a board and brings it up (`docs/bring-up.md`): program the CPLD from J3 power, `/RAM5`
-   appears, CARD.TEST tests 1/2/5 at 1 and 3.6 MHz, SET.CLOCK, battery retention.
+1. Finish bring-up (`docs/bring-up.md` §5): SET.CLOCK, test 4 (seconds advance, OSF clear), CR2032 + test 3
+   after an hour off, clock kept time, CLOCK.SYSTEM dates new files.
 2. Open first-board checks (`hardware/rev02/todo.md`):
-   - CARD.TEST test 5 (bank hop) at 3.6 MHz decides 55 ns vs 45 ns SRAM (~2 ns paper margin with 55 ns).
+   - Repeat test 5 at 3.6 MHz with the Laser warm (passed cold; 55 ns SRAM looks sufficient).
+   - **Resolved: not the card.** Intermittent syntax errors on good lines (BASIC.SYSTEM "SYNTAX ERROR" on BLOAD,
+     Applesoft "?SYNTAX ERROR IN 900/10"; also the first SET.CLOCK line-20 failure) were traced with a BLOAD stress loop: card in at 3.6 MHz fails within
+     ~3 cycles (with a plain ProDOS boot disk too), card in at 1 MHz 50+ OK, **card removed at 3.6 MHz also
+     fails**. Cause: disk access at 3.6 MHz with FloppyEmu on this Laser (real floppy not yet compared). Do disk
+     work at 1 MHz. Fixed in software: CARD.TEST/SET.CLOCK do their disk I/O at 1 MHz and run tests at the chosen
+     speed only; `HIMEM: 24576` added to both. New bootable `dist/LASERCLOCK2-BOOT.po` (ProDOS 2.4.2).
    - RTC_SCLK (CPLD pin 36) stays high through writes at 3.6 MHz.
    - SRAM standby current on battery (estimate 11–15 µA).
    - Optional ERA8 scope check (only if test 2 fails).

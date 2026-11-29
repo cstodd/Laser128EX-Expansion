@@ -1,6 +1,7 @@
+5 HIMEM: 24576 : REM KEEP STRINGS BELOW THE CODE AT $6000
 10 TEXT : D$ = CHR$(4) : PRINT D$;"PR#3" : PRINT CHR$(17); : POKE 49167,0 : HOME : DEF FN B(X) = INT(X / 16) * 10 + X - INT(X / 16) * 16
 15 PRINT CHR$(15);"   Laser 128 RAM Expansion Clock Util   ";CHR$(14); : POKE 34,1 : HOME : PRINT
-20 PRINT D$;"BLOAD CLOCK.SET"
+20 POKE 49268,0 : PRINT D$;"BLOAD CLOCK.SET"
 22 POKE 777,1 : CALL 24576 : IF PEEK(775) <> 0 THEN PRINT "Clock not found." : POKE 34,0 : END
 24 PRINT "The clock reads:" : GOSUB 500
 26 PRINT : INPUT "Set the date and time (Y/N)? ";A$ : IF A$ <> "Y" AND A$ <> "y" THEN POKE 34,0 : END

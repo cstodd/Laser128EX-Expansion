@@ -20,17 +20,29 @@ A suggested order, so that each step can only fail in a small, findable way. Par
 Fit **only U1** (ATF1504AS) and power the board from a bench 5 V supply on **J3: pin 4 = +5 V, pin 1 = GND**
 (current-limit it to ~100 mA). With nothing else fitted, a blank CPLD's floating outputs can't drive anything.
 Program `cpld/rev02/fit/laser128_ramcard.jed` through J2 (`cpld/rev02/README.md`, "Programming"). Verify.
-Current with only the programmed CPLD fitted should be tens of mA.
+Current with only the programmed CPLD fitted should be tens of mA (first board: ~2 mA blank, **57 mA**
+programmed). ATMISP 7.x has no "Read ID": use **Read UES** as a harmless link test (a blank chip reads all FF), then
+**Program/Verify**. Cable: ATDH1150USB, port **JTAG-A**. Never use "Secure".
 
 ## 4. Fit the rest and power up in the Laser
-1. Fit U2–U4 (74AHCT574/573/245), U7 (MAX693A), then U5/U6 (AS6C4008-55). Mind pin 1 on each.
+1. Fit U2–U4 (74AHCT574/573/245), U7 (MAX693A), then U5/U6 (AS6C4008-55). Mind pin 1 on each: **U4 faces
+   the opposite way to U2/U3**. Optional bench check first (J3, ~200 mA limit): first board peaked ~103 mA at
+   switch-on, settled at **60 mA**; J3 pin 3 (/RESET) high. **Disconnect the bench supply before fitting the
+   card in the Laser.**
 2. Laser off. Plug the card into J13 (the INT/EXT PORT 5 switch set to enable the RAM interface). Power on.
-3. Check: the Laser boots as usual; +5 V at J3 pin 4; **VOUT of U7 (pin 2, net VBB) ≈ 4.7–4.8 V**
+3. Check: the Laser boots as usual; +5 V at J3 pin 4; **VOUT of U7 (pin 2, net VBB) within ~0.1 V of +5 V** (first board: 4.93 V with 4.94 V in;
+the MAX693A's 0.2–0.3 V datasheet drop is at heavy load)
    (that's the SRAMs' supply).
-4. Boot ProDOS: **`/RAM5`** (slot 5, drive 1) should appear and be usable.
+4. Boot ProDOS: **`/RAM5`** (slot 5, drive 1) should appear and be usable. The Laser's own RAM-card test
+   (`CALL -151`, `C50AG`) is a quick first check.
 
 ## 5. Tests (`software/rev02/dist/LASERCLOCK2.po`)
-Copy the files to a ProDOS boot disk (CLOCK.SYSTEM before BASIC.SYSTEM). `CARD.TEST` asks for the CPU speed
+Easiest: boot **`LASERCLOCK2-BOOT.po`** (volume `/LASERBOOT`: ProDOS 2.4.2, CLOCK.SYSTEM, BASIC.SYSTEM and the
+tools), then `RUN CARD.TEST`. CLOCK.SYSTEM runs at boot and prints INSTALLED or NOT FOUND. `LASERCLOCK2.po` is the
+same tools on a data disk (volume `/LASERCLOCK`, not bootable): boot a disk with BASIC.SYSTEM, then
+`PREFIX /LASERCLOCK` and `RUN CARD.TEST`, or copy the files to a ProDOS boot disk (CLOCK.SYSTEM before BASIC.SYSTEM). **Do disk work at 1 MHz:** on the first board, disk commands at 3.6 MHz (FloppyEmu) gave random syntax errors
+with or without the card. CARD.TEST and SET.CLOCK load at 1 MHz and CARD.TEST only switches to the chosen
+speed while a test runs. `CARD.TEST` asks for the CPU speed
 first (it sets it with `POKE 49268`, i.e. `$C074`: 0 = 1 MHz, 128 = 2.3, 192 = 3.6).
 1. At **1 MHz** and again at **3.6 MHz**: test 1 (quick RAM), test 2 (full address, erases the RAM disk) and
    **test 5 (bank hop)**. Test 5 at 3.6 MHz is the deciding one for the SRAM speed: if it fails there, fit the

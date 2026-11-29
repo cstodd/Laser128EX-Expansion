@@ -36,6 +36,15 @@ each transfer, as with the DClock driver).
 No `CLOCK.MAIN` or `STARTUP` any more: the whole driver lives in ProDOS's slot.
 `rtcspi.inc` holds the shared SPI routines for the utilities (unlock/lock with a one-byte save, send, receive).
 
+**Bootable disk:** `python3 build.py --prodos ProDOS_2_4_2.dsk` (ProDOS 2.4.2 from the Asimov archive,
+`images/masters/prodos/`; `.po` or `.dsk`) also writes `dist/LASERCLOCK2-BOOT.po` (volume `/LASERBOOT`): ProDOS's
+boot blocks, PRODOS, CLOCK.SYSTEM (the first `.SYSTEM` file, so it runs at boot and chains to BASIC.SYSTEM),
+BASIC.SYSTEM and the utilities. The ProDOS files come only from the image you give; none are kept in the source.
+
+CARD.TEST and SET.CLOCK set `HIMEM: 24576` (strings stay below the machine code at `$6000`) and do their disk
+I/O at 1 MHz; CARD.TEST sets the chosen speed only while a test runs (disk access at 3.6 MHz was unreliable on
+the first board, card in or out).
+
 ## Test
 `python3 software/rev02/test_drv.py`: 65C02 emulation (the rev 0.1 harness) with the rev 0.2 CPLD port
 and a DS3234 model. Six dates/times (incl. 2099-12-31 23:59 and months 8–12) at slinky addresses on page

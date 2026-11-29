@@ -13,7 +13,9 @@
       the 45 ns fallback is doubtful.
 
 ## On the first board (`docs/bring-up.md`)
-- [ ] CARD.TEST test 5 (bank hop) at 3.6 MHz: decides 55 ns vs 45 ns SRAM (the CPU's read-sample point can't be
+- [x] **Passed on the first board (2026-11-29)** with AS6C4008-55 at room temperature: tests 1, 2 and 5 at 1 and
+      3.6 MHz all pass; 55 ns SRAM is enough. Worth repeating test 5 at 3.6 MHz with the Laser warm.
+      Original item: CARD.TEST test 5 (bank hop) at 3.6 MHz: decides 55 ns vs 45 ns SRAM (the CPU's read-sample point can't be
       scoped; ~2 ns worst-case paper margin with 55 ns parts).
 - [ ] RTC_SCLK (CPLD pin 36) stays high through writes at 3.6 MHz.
 - [ ] SRAM standby current on battery (decides real battery life; estimate 11–15 µA total).

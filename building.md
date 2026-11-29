@@ -45,6 +45,7 @@ Programming: ATDH1150USB + ATMISP (Windows) with the `.jed`, or OpenOCD + FT232H
 ## Software (`software/rev02`)
 ```sh
 python3 software/rev02/build.py      # assembles, tokenises the BASIC, writes dist/ and LASERCLOCK2.po
+#   add --prodos <ProDOS_2_4_2.dsk> to also write the bootable dist/LASERCLOCK2-BOOT.po (software/rev02/README.md)
 python3 software/rev02/test_drv.py   # 65C02 emulation with CPLD port + DS3234 model: expect ALL PASS
 ```
 `build.py` asserts the clock driver is ≤ 125 bytes. BASIC sources are plain Applesoft in `software/rev02/basic/`

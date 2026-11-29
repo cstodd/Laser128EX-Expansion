@@ -3,6 +3,30 @@
 Newest first. Rule (see `CLAUDE.md`): add an entry at least every couple of hours of work, and before ending a
 session. Earlier entries were reconstructed from the git history.
 
+## 2026-11-29 — first rev 0.2 board built and brought up
+- Assembled by the owner. CPLD programmed on the bench from J3 (only U1 fitted) with ATDH1150USB + ATMISP
+  (JTAG-A; Read UES as link test, then Program/Verify of `cpld/rev02/fit/laser128_ramcard.jed`: OK).
+  Supply leads were briefly reversed at a 100 mA limit before programming; no harm found (CPLD programs, DS3234
+  answers).
+- Currents: blank CPLD ~2 mA, programmed 57 mA, all chips fitted 60 mA (~103 mA peak at switch-on). VBB (U7 pin
+  2) 4.93 V from 4.94 V: the MAX693A drop is ~10 mV at standby load, not the 0.2–0.3 V the docs assumed.
+- In the Laser: boots; firmware RAM test (`C50AG`) passes at 1 and 3.6 MHz; **CARD.TEST tests 1, 2, 5 pass at 1
+  and 3.6 MHz** with the AS6C4008-55 (bank-hop margin question closed at room temperature); clock test reads
+  the DS3234 (temperature shown, 2000-01-01 power-on default). SET.CLOCK set the clock; seconds advance.
+- Intermittent syntax errors on good BASIC lines (BLOAD commands, CARD.TEST lines 900/30) chased with a BLOAD
+  stress loop: fails at 3.6 MHz **with the card removed too**, fine at 1 MHz, so it's disk access at 3.6 MHz
+  (FloppyEmu on this Laser), not the card. CARD.TEST leaves the CPU at the test speed, which is how disk
+  commands ended up at 3.6 MHz. Added `HIMEM: 24576` to CARD.TEST and SET.CLOCK as a precaution (strings could
+  otherwise grow into the machine code at $6000).
+- Software: CARD.TEST and SET.CLOCK now BLOAD at 1 MHz; CARD.TEST sets the chosen speed only around each test
+  and drops back to 1 MHz (menu shows "Test speed"). New **bootable `dist/LASERCLOCK2-BOOT.po`** (volume
+  /LASERBOOT): `build.py --prodos <image>` takes the boot blocks, PRODOS and BASIC.SYSTEM from a ProDOS 2.4.2
+  image (Asimov archive) and puts CLOCK.SYSTEM first so it installs at boot; `mkdisk.build_image` got an
+  optional boot-block argument. Build OK, driver 122 bytes, `test_drv.py` ALL PASS. Environment: allowed
+  `releases.prodos8.com` (its certificate doesn't cover that name, so the Asimov mirror was used instead).
+- Docs: `bring-up.md` (measured currents/voltages, ATMISP steps, U4 orientation, bench-supply warning, data-disk
+  note), `todo.md`, `mechanical.md`, `progress.md`.
+
 ## 2026-11-25
 - Added session hand-off docs: `CLAUDE.md` (rules and reading order), `architecture.md`, `building.md`,
   `progress.md` and this changelog, so a fresh session can pick up without re-reading old conversations.

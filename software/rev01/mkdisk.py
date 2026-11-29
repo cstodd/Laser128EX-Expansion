@@ -115,8 +115,12 @@ def prodos_name(s):
     return s.upper().encode()[:15].ljust(15, b'\0')
 
 
-def build_image(volname, files):
+def build_image(volname, files, boot=None):
+    """boot: optional 1024-byte ProDOS boot loader for blocks 0-1 (makes the disk bootable with a PRODOS file)."""
     img = bytearray(512 * BLOCKS)
+    if boot is not None:
+        assert len(boot) == 1024
+        img[0:1024] = boot
     used = set(range(0, 7))                            # boot 0-1, directory 2-5, bitmap 6
     nxt = [7]
 
