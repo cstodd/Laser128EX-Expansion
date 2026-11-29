@@ -1,9 +1,15 @@
 # Laser 128EX: ProDOS fails at 3.6 MHz (investigation, Nov 2026)
 
-**Status: parked, unresolved.** Found during the first rev 0.2 RAM card bring-up (2026-11-29). It is a fault in
-**this one 128EX**, not the RAM card: it happens with the card removed, and the owner's 128EX/2 runs the same
-test cleanly. Workaround: do ProDOS work at 1 MHz on this machine (CARD.TEST and SET.CLOCK now do their disk I/O
-at 1 MHz by themselves).
+**Status: resolved (2026-11-29): slow main DRAM.** The four original **Sharp LH2464-12** (120 ns) were all
+marginal at 3.6 MHz. With **41464-10** (100 ns) fitted in U7-U10, CARD.TEST tests 1 and 2 pass at 3.6 MHz and
+the ProDOS `PREFIX` loop runs 250+ iterations cleanly. That also explains why swapping main <-> aux changed
+nothing: every chip was too slow, not one. The rest of this page is the investigation as it happened, kept so the
+dead ends aren't repeated. Lessons: with "fine at 1 MHz, fails at 3.6 MHz" on a 128EX, try faster DRAM first;
+and a single bad DRAM read can masquerade as almost anything (BASIC.SYSTEM rejecting good commands, a program
+line rewritten, the expansion RAM's address "jumping" mid-page).
+
+It was a fault in **this one 128EX** (S/N 1002869), not the RAM card: it happened with the card removed, and the
+owner's 128EX/2 ran the same test cleanly.
 
 ## Symptom
 At 3.6 MHz, any ProDOS/BASIC.SYSTEM command, even one with **no disk access** (`PREFIX`), soon fails with a
@@ -79,7 +85,7 @@ The RAM card; the boot-menu ROM; FloppyEmu, the CFFA and disk I/O in general; th
 2.4.2); interrupts; the language-card RAM and its bank switching; writes to text page 2; any single DRAM chip;
 the 128EX design (the EX/2 is fine).
 
-## Still open (in order of cost)
+## What was still open before the fix (in order of cost)
 0. **Delay line U16 (top suspect after the expansion-RAM results).** On this board: **PCA EP8703** ("4 MHZ"),
    **soldered**, a 5-tap *active* (TTL) delay line, taps 30/60/90/120/150 ns, tolerance ±5% or ±2 ns (PCA 1986
    catalogue, EP87XX datasheet). Active lines age less than passive ones, so slow RAM stays equally likely.

@@ -3,40 +3,35 @@
 Last updated: 2026-11-29
 
 ## Where we are
-**First rev 0.2 board built and working (2026-11-29).** CPLD programmed, CARD.TEST tests 1, 2, 5 passed
-at 1 and 3.6 MHz with the 55 ns SRAMs, and the DS3234 answers (temperature read; time not yet set). Remaining
-bring-up: set the clock, battery retention, CLOCK.SYSTEM dating files (`docs/bring-up.md` §5).
+**First rev 0.2 board built and working (2026-11-29).** CPLD programmed; with the fixed CARD.TEST, tests 1, 2
+and 5 pass at 1, 2.3 and 3.6 MHz with the 55 ns SRAMs; the clock is set and keeps time; battery retention passes
+after 30 s off. Remaining bring-up: retention after an hour or more off, and CLOCK.SYSTEM dating new files
+(`docs/bring-up.md` §5).
 
 | Part | Status |
 |---|---|
-| Board (`hardware/rev02`) | Done: routed, DRC 0/0, parity clean, fab outputs in `fab/`. Clearances and J1 position verified physically. Ordered |
-| CPLD (`cpld/rev02`) | Done: fitted (40/64 MC), passes RTL / fitted / fuse-level simulation against **measured** 128EX timing |
-| Software (`software/rev02`) | Done and emulator-tested: 122-byte ProDOS driver, CLOCK.SYSTEM, SET.CLOCK, CARD.TEST (with date/time/temperature) |
-| Real hardware | First board built: RAM passes at 1 and 3.6 MHz, RTC answers; clock setting and battery tests in progress |
+| Board (`hardware/rev02`) | Done: routed, DRC 0/0, parity clean, fab outputs in `fab/`. Clearances and J1 position verified physically. Built and working |
+| CPLD (`cpld/rev02`) | Done: fitted (40/64 MC), passes RTL / fitted / fuse-level simulation against **measured** 128EX timing; programmed and working |
+| Software (`software/rev02`) | Done: 122-byte ProDOS driver, CLOCK.SYSTEM, SET.CLOCK, CARD.TEST (page map, page view, KB progress), bootable `dist/LASERCLOCK2-BOOT.po` |
+| Real hardware | First board: RAM tests pass at all speeds, RTC set and running, 30 s retention clean; long retention test in progress |
 
 ## Next
-0. Done 2026-11-29 with the fixed CARD.TEST: tests 1/2 pass at 1 and 2.3 MHz (3.6 MHz fails: the 128EX's own
-   fault, card fine), battery retention passes after 30 s off (updated test 3: clean).
-   **Still to do: retention after an hour or more off**, then CLOCK.SYSTEM dating files.
-1. Finish bring-up (`docs/bring-up.md` §5): SET.CLOCK, test 4 (seconds advance, OSF clear), CR2032 + test 3
-   after an hour off, clock kept time, CLOCK.SYSTEM dates new files.
-2. Open first-board checks (`hardware/rev02/todo.md`):
+1. **Long power-off retention** (an hour or more), then tests 3 and 4.
+2. **CLOCK.SYSTEM dates files:** boot `LASERCLOCK2-BOOT.po`, `SAVE TEST`, `CAT`.
+3. Open first-board checks (`hardware/rev02/todo.md`):
    - Repeat test 5 at 3.6 MHz with the Laser warm (passed cold; 55 ns SRAM looks sufficient).
-   - **Resolved: not the card.** Intermittent syntax errors on good lines (BASIC.SYSTEM "SYNTAX ERROR" on BLOAD,
-     Applesoft "?SYNTAX ERROR IN 900/10"; also the first SET.CLOCK line-20 failure) were traced with a BLOAD stress loop: card in at 3.6 MHz fails within
-     ~3 cycles (with a plain ProDOS boot disk too), card in at 1 MHz 50+ OK, **card removed at 3.6 MHz also
-     fails**. Cause, narrowed down later the same day: **this 128EX** misbehaves under ProDOS/BASIC.SYSTEM at
-     3.6 MHz even with no disk I/O (a `PREFIX` loop), card out; the language card tests clean; the owner's
-     128EX/2 runs the same loop fine. Not a single RAM chip: swapping the socketed Sharp LH2464-12s main <-> aux
-     changes nothing. Next ideas (parked): a set of -10 4464s; scope the 5 V rail and the RAM strobes at
-     3.6 MHz; compare the second 128EX from storage. Do ProDOS work at 1 MHz on this unit.
-     Full write-up: `docs/laser128ex-3.6mhz-fault.md`. Fixed in software: CARD.TEST/SET.CLOCK do their disk I/O at 1 MHz and run tests at the chosen
-     speed only; CARD.TEST runs `X = FRE(0)` at its menu (HIMEM is left alone:
-     lowering it made BASIC.SYSTEM refuse BLOAD with NO BUFFERS AVAILABLE in a test program). New bootable `dist/LASERCLOCK2-BOOT.po` (ProDOS 2.4.2).
    - RTC_SCLK (CPLD pin 36) stays high through writes at 3.6 MHz.
    - SRAM standby current on battery (estimate 11–15 µA).
-   - Optional ERA8 scope check (only if test 2 fails).
-3. Fix whatever bring-up finds (software and CPLD are cheap to change; the board isn't).
+   - Optional ERA8 scope check (only if test 2 fails; it now passes).
+4. Fix whatever bring-up finds (software and CPLD are cheap to change; the board isn't).
+
+## Found during bring-up (2026-11-29)
+- **CARD.TEST bug:** tests 1-3 stopped after one 256-byte page (fixed); test 3 also skips the areas the Laser's
+  RAM-disk format writes at boot (`$022000-$022FFF`, `$086000-$086FFF`).
+- **The owner's 128EX failed at 3.6 MHz** (ProDOS errors, expansion-RAM address jumps) with or without the card:
+  **slow main DRAM** (Sharp LH2464-12), fixed with 41464-10. Write-up: `docs/laser128ex-3.6mhz-fault.md`.
+- Tools: CARD.TEST/SET.CLOCK do their disk I/O at 1 MHz and run tests at the chosen speed only; CARD.TEST runs
+  `X = FRE(0)` at its menu (lowering HIMEM made BASIC.SYSTEM refuse BLOAD with NO BUFFERS AVAILABLE).
 
 ## Decisions worth knowing (why things are the way they are)
 - **DS3234 (SPI) instead of rev 0.1's DS3231 (I²C)** so the whole ProDOS driver fits the 125-byte clock slot and

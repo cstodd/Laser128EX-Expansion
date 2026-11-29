@@ -4,6 +4,9 @@ Newest first. Rule (see `CLAUDE.md`): add an entry at least every couple of hour
 session. Earlier entries were reconstructed from the git history.
 
 ## 2026-11-29 — first rev 0.2 board built and brought up
+- **128EX 3.6 MHz fault solved: slow DRAM.** Replacing the four Sharp LH2464-12 with 41464-10 (owner's stock)
+  fixed it: CARD.TEST tests 1 and 2 now pass at 3.6 MHz (so the card is validated at every speed) and the ProDOS
+  `PREFIX` loop runs 250+ iterations. `docs/laser128ex-3.6mhz-fault.md` marked resolved.
 - **Battery retention works** (30 s power-off, 1 MHz, fixed CARD.TEST): the page map after test 2 + power-off
   differed only in `$022000-$022FFF` and `$086000-$086FFF`, the two 4K areas the Laser 6.0 ROM's RAM-disk format
   routine (`$CC93`, called with `$02:$20` and `$08:$60`) clears and signs at boot when `/RAM5` looks unformatted
