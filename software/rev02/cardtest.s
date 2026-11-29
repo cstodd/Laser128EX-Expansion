@@ -76,8 +76,10 @@ blk:    lda     CMD
         beq     dofill
         cmp     #6
         beq     domap
-        jsr     check_k                 ; 3 = verify
-        jmp     next
+        jsr     fwpage                  ; 3 = verify, except where the boot's RAM-disk format writes
+        bcs     :+
+        jsr     check_k
+:       jmp     next
 domap:  lda     ERRCNT                  ; 6 = verify, and note the page if it added errors
         sta     ysave
         lda     ERRCNT+1
@@ -409,6 +411,26 @@ rtcregs:                                ; DS3234 registers 00h-12h -> CLOCK (rev
         rts
 
         .include "rtcspi.inc"
+
+; C=1 if bh:bm is in an area the Laser firmware's RAM-disk format writes at boot (ROM 6.0 $CC93, called with
+; $02:$20 and $08:$60, 16 pages each): $022000-$022FFF and $086000-$086FFF. After test 2 wipes the RAM disk's
+; directory, the next boot formats it and overwrites these (and the first 64K, skipped by FIRST = 1).
+fwpage: lda     bh
+        ldx     #$20
+        cmp     #$02
+        beq     :+
+        ldx     #$60
+        cmp     #$08
+        bne     :++
+:       stx     kk                      ; kk is free here (check_k sets it again)
+        lda     bm
+        and     #$F0
+        cmp     kk
+        beq     :++
+:       clc
+        rts
+:       sec
+        rts
 
 ; print bh x 64 as "nnnnK" (5 characters), then back the cursor up over it
 showk:  lda     bh

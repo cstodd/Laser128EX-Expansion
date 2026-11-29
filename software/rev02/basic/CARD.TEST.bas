@@ -62,7 +62,7 @@
 810 INPUT "power-off (Y/N)? ";A$ : IF A$ = "Y" OR A$ = "y" THEN 840
 820 PRINT "Run test 2 first: it fills the RAM with" : PRINT "a pattern. Then power off, wait, boot,"
 830 PRINT "and run test 3 to see if it survived." : RETURN
-840 PRINT "Checking 960K (first 64K skipped: the" : PRINT "boot reformats the RAM disk there)." : RETURN
+840 PRINT "Checking 952K; skipping what the boot's" : PRINT "RAM disk format writes:" : PRINT "$000000-$00FFFF, $022000-$022FFF and" : PRINT "$086000-$086FFF." : RETURN
 900 POKE 49268,0 : PRINT : PRINT "Press any key for the menu."; : GET K$ : GOTO 90
 1000 PRINT "Compares with test 2's pattern." : INPUT "Skip the first 64K (Y/N)? ";A$ : F = (A$ = "Y" OR A$ = "y")
 1010 POKE 768,6 : POKE 777,0 : POKE 778,F : POKE 49268,SP : PRINT "Checking: "; : CALL 24576 : POKE 49268,0 : PRINT

@@ -4,6 +4,11 @@ Newest first. Rule (see `CLAUDE.md`): add an entry at least every couple of hour
 session. Earlier entries were reconstructed from the git history.
 
 ## 2026-11-29 — first rev 0.2 board built and brought up
+- **Battery retention works** (30 s power-off, 1 MHz, fixed CARD.TEST): the page map after test 2 + power-off
+  differed only in `$022000-$022FFF` and `$086000-$086FFF`, the two 4K areas the Laser 6.0 ROM's RAM-disk format
+  routine (`$CC93`, called with `$02:$20` and `$08:$60`) clears and signs at boot when `/RAM5` looks unformatted
+  (which test 2 causes). Test 3 now skips those too (952K checked); new emulator checks. A formatted `/RAM5` is
+  left alone at boot, so normal use is unaffected. Longer power-off test pending.
 - **CARD.TEST bug fixed: "all 1 MB" tests only covered one page.** CARDTEST computed the end of the range as
   regions x 16 in one byte, so 16 regions wrapped to 0 and tests 1, 2 and 3 stopped after their first 256-byte
   page (present since rev 0.1; the emulator tests only used a 64K range). So today's test 1/2 passes covered one

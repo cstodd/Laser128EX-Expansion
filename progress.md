@@ -15,9 +15,9 @@ bring-up: set the clock, battery retention, CLOCK.SYSTEM dating files (`docs/bri
 | Real hardware | First board built: RAM passes at 1 and 3.6 MHz, RTC answers; clock setting and battery tests in progress |
 
 ## Next
-0. **Re-run CARD.TEST tests 1 and 2 (1 and 3.6 MHz) and the battery test** with the fixed CARD.TEST
-   (2026-11-29): until then tests 1-3 only ever covered one 256-byte page (see changelog). Test 5 and the
-   Laser's own `C50AG` RAM test were not affected. New menu items 6 (page map) and 7 (show a page) help.
+0. Done 2026-11-29 with the fixed CARD.TEST: tests 1/2 pass at 1 and 2.3 MHz (3.6 MHz fails: the 128EX's own
+   fault, card fine), battery retention passes after 30 s off (only the RAM-disk format areas differ).
+   **Still to do: retention after an hour or more off**, then CLOCK.SYSTEM dating files.
 1. Finish bring-up (`docs/bring-up.md` §5): SET.CLOCK, test 4 (seconds advance, OSF clear), CR2032 + test 3
    after an hour off, clock kept time, CLOCK.SYSTEM dates new files.
 2. Open first-board checks (`hardware/rev02/todo.md`):

@@ -240,6 +240,12 @@ def main():
             'progress shows 64K ... 1024K, each backed over')
     P[0x300] = 3; P[0x30A] = 1; M.call(0x6000, limit=400_000_000)
     H.check(P[0x301] == 0, 'battery check (regions 1-15) passes on an intact pattern')
+    for a in list(range(0x022000, 0x023000)) + list(range(0x086000, 0x087000)): M.card.ram[a] = 0   # boot's format
+    M.call(0x6000, limit=400_000_000)
+    H.check(P[0x301] == 0, 'battery check skips what the RAM-disk format writes ($022000-$022FFF, $086000-$086FFF)')
+    M.card.ram[0x023000] ^= 0x01; M.card.ram[0x085FFF] ^= 0x01; M.call(0x6000, limit=400_000_000)
+    H.check(P[0x301] == 1 and P[0x307] == 2 and list(P[0x302:0x305]) == [0x00, 0x30, 0x02], 'battery check: just outside those areas is still checked')
+    M.card.ram[0x023000] ^= 0x01; M.card.ram[0x085FFF] ^= 0x01
     M.card.ram[0x0FFFFF] ^= 0x80; M.call(0x6000, limit=400_000_000)
     H.check(P[0x301] == 1 and list(P[0x302:0x305]) == [0xFF, 0xFF, 0x0F], 'battery check reaches the last byte ($0FFFFF)')
     M = Machine2(has_rtc=False, seed=17); M.card.enabled = True
