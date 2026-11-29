@@ -80,6 +80,12 @@ The RAM card; the boot-menu ROM; FloppyEmu, the CFFA and disk I/O in general; th
 the 128EX design (the EX/2 is fine).
 
 ## Still open (in order of cost)
+0. **Delay line U16 (top suspect after the expansion-RAM results).** Tech Ref sheet 2 (D-100): pin 1 DELIN, taps
+   D60 pin 4, D90 pin 10, D120 pin 6; +5 V pin 14, GND pin 7. The MMU times its strobes from these taps only in
+   accelerated cycles (the scoped /RWR lag), so a drifted tap would hurt only at speed, main RAM and expansion RAM
+   alike. Scope the taps against DELIN at 3.6 MHz and compare with the EX/2; swap if both are socketed. Also run
+   the ProDOS `PREFIX` loop at 2.3 MHz. (Bad RAM reads still fit too: a misread `STA $C0D3` operand becoming
+   `$C0D1`/`$C0D2` would explain the mid-page address jump.)
 1. **All four -12 DRAMs marginal at 3.6 MHz** (same batch and age, slowed together). Try a set of -10 4464 /
    41464 / TMS4464 / MB81464 / HM50464 (18-pin, 64K x 4), or borrow the EX/2's RAM chips if they are the same
    type and socketed. Note: 4164 / 41256 are x1, 16-pin, and don't fit.
