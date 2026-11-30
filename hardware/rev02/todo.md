@@ -19,6 +19,8 @@
       Original item: CARD.TEST test 5 (bank hop) at 3.6 MHz: decides 55 ns vs 45 ns SRAM (the CPU's read-sample point can't be
       scoped; ~2 ns worst-case paper margin with 55 ns parts).
 - [ ] RTC_SCLK (CPLD pin 36) stays high through writes at 3.6 MHz.
+      How: scope pulse-width trigger (negative, < ~30 ns, Normal mode) on pin 36 with the write loop at 3.6 MHz;
+      it must never trigger. A 25 ns logic probe cannot see the ~5 ns glitch this guards against.
 - [x] **Battery retention**: passes after 30 s off (2026-11-29) and after **13 hours** off (2026-11-30); tests 3
       and 4 clean at 1 and 3.6 MHz.
 - [ ] SRAM standby current on battery (decides real battery life; estimate 11–15 µA total).

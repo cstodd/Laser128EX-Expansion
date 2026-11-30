@@ -7,6 +7,9 @@ session. Earlier entries were reconstructed from the git history.
 - **Battery retention passes after 13 hours powered off**: CARD.TEST test 3 (952K checked) and test 4 (clock) clean
   at 1 and 3.6 MHz. The first board's bring-up is complete apart from checking CLOCK.SYSTEM dates new files and
   the optional measurements (battery current, RTC_SCLK, warm test 5).
+- **CLOCK.SYSTEM dates files** (`SAVE TEST`, `CAT` shows the date/time). **Warm test:** tests 2 and 5 pass at
+  3.6 MHz after the Laser had been on for 12 hours (55 ns SRAM confirmed). Left: battery current and the
+  RTC_SCLK check (scope pulse-width trigger, since a logic probe can't see the ~5 ns glitch it guards against).
 
 ## 2026-11-29 — first rev 0.2 board built and brought up
 - **128EX 3.6 MHz fault solved: slow DRAM.** Replacing the four Sharp LH2464-12 with 41464-10 (owner's stock)
