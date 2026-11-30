@@ -1,22 +1,22 @@
 # Progress
 
-Last updated: 2026-11-29
+Last updated: 2026-11-30
 
 ## Where we are
 **First rev 0.2 board built and working (2026-11-29).** CPLD programmed; with the fixed CARD.TEST, tests 1, 2
-and 5 pass at 1, 2.3 and 3.6 MHz with the 55 ns SRAMs; the clock is set and keeps time; battery retention passes
-after 30 s off. Remaining bring-up: retention after an hour or more off, and CLOCK.SYSTEM dating new files
-(`docs/bring-up.md` §5).
+and 5 pass at 1, 2.3 and 3.6 MHz with the 55 ns SRAMs; the clock is set and keeps time; **battery retention passes
+after 13 hours off** (tests 3 and 4 clean at 1 and 3.6 MHz). Remaining bring-up: CLOCK.SYSTEM dating new files
+(`docs/bring-up.md` §5); then only optional measurements.
 
 | Part | Status |
 |---|---|
 | Board (`hardware/rev02`) | Done: routed, DRC 0/0, parity clean, fab outputs in `fab/`. Clearances and J1 position verified physically. Built and working |
 | CPLD (`cpld/rev02`) | Done: fitted (40/64 MC), passes RTL / fitted / fuse-level simulation against **measured** 128EX timing; programmed and working |
 | Software (`software/rev02`) | Done: 122-byte ProDOS driver, CLOCK.SYSTEM, SET.CLOCK, CARD.TEST (page map, page view, KB progress), bootable `dist/LASERCLOCK2-BOOT.po` |
-| Real hardware | First board: RAM tests pass at all speeds, RTC set and running, 30 s retention clean; long retention test in progress |
+| Real hardware | First board: RAM tests pass at all speeds, RTC set and running, battery retention clean after 13 h off |
 
 ## Next
-1. **Long power-off retention** (an hour or more), then tests 3 and 4.
+1. ~~Long power-off retention~~: done 2026-11-30, 13 h off, tests 3 and 4 clean at 1 and 3.6 MHz.
 2. **CLOCK.SYSTEM dates files:** boot `LASERCLOCK2-BOOT.po`, `SAVE TEST`, `CAT`.
 3. Open first-board checks (`hardware/rev02/todo.md`):
    - Repeat test 5 at 3.6 MHz with the Laser warm (passed cold; 55 ns SRAM looks sufficient).

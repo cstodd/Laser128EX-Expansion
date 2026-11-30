@@ -3,6 +3,11 @@
 Newest first. Rule (see `CLAUDE.md`): add an entry at least every couple of hours of work, and before ending a
 session. Earlier entries were reconstructed from the git history.
 
+## 2026-11-30
+- **Battery retention passes after 13 hours powered off**: CARD.TEST test 3 (952K checked) and test 4 (clock) clean
+  at 1 and 3.6 MHz. The first board's bring-up is complete apart from checking CLOCK.SYSTEM dates new files and
+  the optional measurements (battery current, RTC_SCLK, warm test 5).
+
 ## 2026-11-29 — first rev 0.2 board built and brought up
 - **128EX 3.6 MHz fault solved: slow DRAM.** Replacing the four Sharp LH2464-12 with 41464-10 (owner's stock)
   fixed it: CARD.TEST tests 1 and 2 now pass at 3.6 MHz (so the card is validated at every speed) and the ProDOS
