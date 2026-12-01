@@ -23,7 +23,10 @@
       it must never trigger. A 25 ns logic probe cannot see the ~5 ns glitch this guards against.
 - [x] **Battery retention**: passes after 30 s off (2026-11-29) and after **13 hours** off (2026-11-30); tests 3
       and 4 clean at 1 and 3.6 MHz.
-- [ ] SRAM standby current on battery (decides real battery life; estimate 11–15 µA total).
+- [x] **Battery current, Laser off: 3.63 µA** (2026-12-01; UT61E µA range in series with the CR2032 via an
+      insulating strip; includes both SRAMs, U7 and the DS3234 with temperature conversions every 64 s). Much
+      better than the 11–15 µA estimate: ~6–7 years per 220 mAh CR2032 on paper, likely limited by the cell's
+      self-discharge (~5 years). Original item: SRAM standby current on battery (estimate 11–15 µA total).
 - [ ] *(optional, deferred from before ordering)* **ERA8 timing, J13 pin 10.** CARD.TEST test 2 (full address test)
       also catches a mis-latched address bit 8, so a scope check is only needed if test 2 fails. Only ERA0 was scoped; ERA8 is the address line the CPLD registers
       itself (row bit 8 on /RASB↓, column bit 8 on /ECAS↓). Plain write loop at 3.6 MHz

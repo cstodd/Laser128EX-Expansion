@@ -3,6 +3,11 @@
 Newest first. Rule (see `CLAUDE.md`): add an entry at least every couple of hours of work, and before ending a
 session. Earlier entries were reconstructed from the git history.
 
+## 2026-12-01
+- **Battery current with the Laser off: 3.63 µA** (UT61E in series with the CR2032), against an 11–15 µA
+  estimate: about 6–7 years per 220 mAh cell on paper, probably limited by self-discharge. Only the RTC_SCLK scope
+  check is left from the first-board list.
+
 ## 2026-11-30
 - **Battery retention passes after 13 hours powered off**: CARD.TEST test 3 (952K checked) and test 4 (clock) clean
   at 1 and 3.6 MHz. The first board's bring-up is complete apart from checking CLOCK.SYSTEM dates new files and

@@ -22,7 +22,7 @@ after 13 hours off** (tests 3 and 4 clean at 1 and 3.6 MHz). Remaining bring-up:
    - ~~Test 5 warm at 3.6 MHz~~: passes after 12 h on (tests 2 and 5); 55 ns SRAM confirmed.
    - RTC_SCLK (CPLD pin 36) stays high through writes at 3.6 MHz: scope, pulse trigger negative < ~30 ns,
      Normal mode, write loop at 3.6 MHz; must never trigger (a logic probe is too slow for the ~5 ns glitch).
-   - SRAM standby current on battery (estimate 11–15 µA).
+   - ~~Battery current~~: **3.63 µA** with the Laser off (2026-12-01): ~6–7 years per CR2032 on paper.
    - Optional ERA8 scope check (only if test 2 fails; it now passes).
 4. Fix whatever bring-up finds (software and CPLD are cheap to change; the board isn't).
 

@@ -39,7 +39,8 @@ chip select = bank bit 1 (the CPLD gives only the selected chip OE/WE). The bank
 (~2 ns worst-case paper margin at 3.6 MHz with 55 ns SRAM, ~10 ns with 45 ns).
 
 **Battery backup:** U7 switches the SRAM supply (VBB) from +5 V to the coin cell and holds chip-enable high
-below 4.40 V. Standby: ~11–15 µA total with the Laser off (≈1.7–2 years per CR2032), ~0.1 µA with it on.
+below 4.40 V. Standby: **3.63 µA measured** with the Laser off on the first board (estimate was 11–15 µA): ~6–7 years per
+CR2032 on paper, likely limited by the cell's self-discharge; ~0.1 µA with the Laser on.
 
 ## 3. Reaching the clock through the RAM port
 J13 has no spare pins, so the RTC is reached through `$C0D3`:
