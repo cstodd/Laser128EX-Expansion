@@ -37,12 +37,11 @@ the MAX693A's 0.2–0.3 V datasheet drop is at heavy load)
    (`CALL -151`, `C50AG`) is a quick first check.
 
 ## 5. Tests (`software/rev02/dist/LASERCLOCK2.po`)
-Easiest: boot **`LASERCLOCK2-BOOT.po`** (volume `/LASERBOOT`: ProDOS 2.4.2, CLOCK.SYSTEM, BASIC.SYSTEM and the
-tools), then `RUN CARD.TEST`. CLOCK.SYSTEM runs at boot and prints INSTALLED or NOT FOUND. `LASERCLOCK2.po` is the
-same tools on a data disk (volume `/LASERCLOCK`, not bootable): boot a disk with BASIC.SYSTEM, then
-`PREFIX /LASERCLOCK` and `RUN CARD.TEST`, or copy the files to a ProDOS boot disk (CLOCK.SYSTEM before BASIC.SYSTEM). **Do disk work at 1 MHz:** on the first board, disk commands at 3.6 MHz (FloppyEmu) gave random syntax errors
-with or without the card. CARD.TEST and SET.CLOCK load at 1 MHz and CARD.TEST only switches to the chosen
-speed while a test runs. `CARD.TEST` asks for the CPU speed
+The disk is bootable (volume `/LASERCLOCK`: ProDOS 2.4, CLOCK.SYSTEM before BASIC.SYSTEM): boot it, CLOCK.SYSTEM
+prints INSTALLED or NOT FOUND, and the STARTUP lists the utilities; then `RUN CARD.TEST`. To use your own boot
+disk instead, copy the files across, keeping CLOCK.SYSTEM before BASIC.SYSTEM. CARD.TEST and SET.CLOCK load at
+1 MHz and CARD.TEST only switches to the chosen speed while a test runs (on the first board, disk work at 3.6 MHz
+failed until the 128EX's slow DRAM was replaced; see `docs/laser128ex-3.6mhz-fault.md`). `CARD.TEST` asks for the CPU speed
 first (it sets it with `POKE 49268`, i.e. `$C074`: 0 = 1 MHz, 128 = 2.3, 192 = 3.6).
 1. At **1 MHz** and again at **3.6 MHz**: test 1 (quick RAM), test 2 (full address, erases the RAM disk) and
    **test 5 (bank hop)**. Test 5 at 3.6 MHz is the deciding one for the SRAM speed: if it fails there, fit the

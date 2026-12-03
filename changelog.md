@@ -3,6 +3,14 @@
 Newest first. Rule (see `CLAUDE.md`): add an entry at least every couple of hours of work, and before ending a
 session. Earlier entries were reconstructed from the git history.
 
+## 2026-12-03
+- **Merged `claude/nice-archimedes-ky1g0j`** (work from another session, 17–21 Nov, never merged): design notes
+  §12 (the Laser's port-5 firmware already keeps a battery-backed `/RAM5`) and §13 (idea: a driverless clock via a
+  6.0X ROM hook), and **`LASERCLOCK2.po` as a bootable ProDOS 2.4 disk** (`software/rev02/mkboot.py`,
+  `software/prodisk.py`, ProDOS 2.4 in `software/prodos/`; STARTUP lists the utilities). That replaces this
+  branch's separate `LASERCLOCK2-BOOT.po` and `build.py --prodos` option (both removed; docs updated). Rebuilt:
+  CARDTEST 1148 bytes, driver 122, `test_drv.py` ALL PASS. All branches are now merged into this one.
+
 ## 2026-12-01
 - **Battery current with the Laser off: 3.63 µA** (UT61E in series with the CR2032), against an 11–15 µA
   estimate: about 6–7 years per 220 mAh cell on paper, probably limited by self-discharge. Only the RTC_SCLK scope

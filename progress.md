@@ -12,7 +12,7 @@ after 13 hours off** (tests 3 and 4 clean at 1 and 3.6 MHz). Remaining bring-up:
 |---|---|
 | Board (`hardware/rev02`) | Done: routed, DRC 0/0, parity clean, fab outputs in `fab/`. Clearances and J1 position verified physically. Built and working |
 | CPLD (`cpld/rev02`) | Done: fitted (40/64 MC), passes RTL / fitted / fuse-level simulation against **measured** 128EX timing; programmed and working |
-| Software (`software/rev02`) | Done: 122-byte ProDOS driver, CLOCK.SYSTEM, SET.CLOCK, CARD.TEST (page map, page view, KB progress), bootable `dist/LASERCLOCK2-BOOT.po` |
+| Software (`software/rev02`) | Done: 122-byte ProDOS driver, CLOCK.SYSTEM, SET.CLOCK, CARD.TEST (page map, page view, KB progress), bootable `dist/LASERCLOCK2.po` (ProDOS 2.4) |
 | Real hardware | First board: RAM tests pass at all speeds, RTC set and running, battery retention clean after 13 h off |
 
 ## Next
